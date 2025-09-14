@@ -1,0 +1,19 @@
+[case39] # original case
+bus_fault = 16  # used in sensitivity calculations
+clearing_time = 0.1  # clearing time in seconds
+case = "case39"  # case name (without file extension)
+Pmax = 0.1  # maximum power output of the SESS (pu)
+n = 5   # number of SESS placed in the system (used by simulation_best_buses.py)
+Pmax_n = 0.3   # maximum power output of the SESS (pu) (used by simulation_best_buses.py)
+bus_rank_simulation = "case39-bus_rank.txt"  # (used by simulation_best_buses.py)
+bus_rank_linear = "case39-bus_rank-linear.txt"  # (used by simulation_best_buses.py)
+
+[case39s] # case with reduced inertia
+bus_fault = 4
+clearing_time = 0.1
+case = "case39s"
+Pmax = 0.1
+n = 5
+Pmax_n = 0.3
+bus_rank_simulation = "case39s-bus_rank.txt"
+bus_rank_linear = "case39s-bus_rank-linear.txt"
