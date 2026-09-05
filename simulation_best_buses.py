@@ -8,8 +8,9 @@ import random
 from sensitivity_simulation import simulate_sess
 import toml
 import argparse
+import platform
 
-matplotlib.use("MacOSX")
+matplotlib.use("MacOSX" if platform.system() == "Darwin" else "TkAgg")
 
 """
 Simulate Simple Energy Storage Systems (SESS) on the best-ranked buses.
@@ -138,7 +139,7 @@ if __name__ == "__main__":
     plt.plot(t0, omega0, linewidth=1, label="$\\omega_{0}^{COI}$", color="b")
     plt.plot(t1, omega1, linewidth=1, label="$\\omega^{COI}$", color="r")
     plt.xlabel("Time (s)")
-    plt.title(f"$P_{{max}} = {Pmax}$ pu, buses = {buses}")
+    plt.title(f"{case.capitalize()}: $P_{{max}} = {Pmax}$ pu, buses = {buses}")
     plt.grid()
     plt.legend()
     plt.show()
@@ -160,7 +161,7 @@ if __name__ == "__main__":
     for i, bus in enumerate(buses):
         plt.plot(t1, P_SESS[:, i], linewidth=1, label=f"$P_{{{bus}}}$")
     plt.xlabel("Time (s)")
-    plt.title(f"$P_{{max}} = {Pmax}$ pu, buses = {buses}")
+    plt.title(f"{case.capitalize()}: $P_{{max}} = {Pmax}$ pu, buses = {buses}")
     plt.grid()
     plt.legend()
     plt.show()

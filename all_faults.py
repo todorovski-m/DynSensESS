@@ -6,8 +6,9 @@ import json
 import gzip
 import toml
 import argparse
+import platform
 
-matplotlib.use("MacOSX")
+matplotlib.use("MacOSX" if platform.system() == "Darwin" else "TkAgg")
 
 
 def all_faults(casedata, clearing_time):
@@ -113,7 +114,7 @@ if __name__ == "__main__":
     omega = results[maxBus]["omega"]
     plt.plot(t, omega, linewidth=1, label="$\\omega_{{COI}}$")
     plt.xlabel("Time (s)")
-    plt.title(f"$t_c = {ct}$ s, bus = {maxBus}")
+    plt.title(f"{case.capitalize()}: $t_c = {ct}$ s, bus = {maxBus}")
     plt.grid()
     plt.legend()
     plt.show()

@@ -17,3 +17,23 @@ n = 5
 Pmax_n = 0.3
 bus_rank_simulation = "case39s-bus_rank.txt"
 bus_rank_linear = "case39s-bus_rank-linear.txt"
+
+[case68] # NETS-NYPS 68-bus, 16-machine, 5-area system
+bus_fault = 68  # worst-case fault found by all_faults.py (F = 1.6182e-05)
+clearing_time = 0.1
+case = "case68"
+Pmax = 0.1
+n = 9   # ~13.2% of buses, matching case39's 5/39 (~12.8%) proportion
+Pmax_n = 0.3
+bus_rank_simulation = "case68-bus_rank.txt"
+bus_rank_linear = "case68-bus_rank-linear.txt"
+
+[case68s] # NETS-NYPS 68-bus system with reduced inertia
+bus_fault = 37  # worst-case fault found by all_faults.py (F = 2.9760e-05)
+clearing_time = 0.1
+case = "case68s"
+Pmax = 0.1
+n = 9
+Pmax_n = 0.3
+bus_rank_simulation = "case68s-bus_rank.txt"
+bus_rank_linear = "case68s-bus_rank-linear.txt"

@@ -1,0 +1,5 @@
+case,n_bus,n_candidates,method,time_s
+case39,39,28,linear,15.8699
+case39,39,28,nonlinear,69.5744
+case68,68,51,linear,17.0501
+case68,68,51,nonlinear,90.7387

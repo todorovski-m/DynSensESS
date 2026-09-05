@@ -7,8 +7,9 @@ from kvxopt import spmatrix, umfpack, matrix
 from spmatrix_stack import hstack, vstack
 import toml
 import argparse
+import platform
 
-matplotlib.use("MacOSX")
+matplotlib.use("MacOSX" if platform.system() == "Darwin" else "TkAgg")
 
 """
 Dynamic simulation and bus ranking using trajectory sensitivity analysis.
@@ -214,14 +215,14 @@ if __name__ == "__main__":
         fy_kp1 = s1.jacobians[k + 1]["fy"]
         gx_kp1 = s1.jacobians[k + 1]["gx"]
         gy_kp1 = s1.jacobians[k + 1]["gy"]
-        fy_kp1_z = fy_k[:, :n_z]
-        fy_kp1_p = fy_k[:, n_z:]
-        gx_kp1_z = gx_k[:n_z, :]
-        gx_kp1_p = gx_k[n_z:, :]
-        gy_kp1_zz = gy_k[:n_z, :n_z]
-        gy_kp1_zp = gy_k[:n_z, n_z:]
-        gy_kp1_pz = gy_k[n_z:, :n_z]
-        gy_kp1_pp = gy_k[n_z:, n_z:]
+        fy_kp1_z = fy_kp1[:, :n_z]
+        fy_kp1_p = fy_kp1[:, n_z:]
+        gx_kp1_z = gx_kp1[:n_z, :]
+        gx_kp1_p = gx_kp1[n_z:, :]
+        gy_kp1_zz = gy_kp1[:n_z, :n_z]
+        gy_kp1_zp = gy_kp1[:n_z, n_z:]
+        gy_kp1_pz = gy_kp1[n_z:, :n_z]
+        gy_kp1_pp = gy_kp1[n_z:, n_z:]
 
         E = spmatrix(1.0, range(n_x), range(n_x), (n_x, n_x))
         row1 = hstack(E - h / 2 * fx_kp1, -h / 2 * fy_kp1_z)

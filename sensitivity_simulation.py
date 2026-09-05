@@ -6,8 +6,9 @@ import gzip
 import matplotlib
 import toml
 import argparse
+import platform
 
-matplotlib.use("MacOSX")
+matplotlib.use("MacOSX" if platform.system() == "Darwin" else "TkAgg")
 
 """
 Bus ranking using full nonlinear time-domain simulations with SESS placement.

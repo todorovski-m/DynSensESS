@@ -2,7 +2,7 @@ import pandas as pd
 
 
 def merge_rank():
-    cases = ["case39", "case39s"]
+    cases = ["case39", "case39s", "case68", "case68s"]
     for case in cases:
         df1 = pd.read_csv(f"{case}-bus_rank.txt")
         df2 = pd.read_csv(f"{case}-bus_rank-linear.txt")
